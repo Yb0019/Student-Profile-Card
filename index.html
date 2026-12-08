@@ -1,0 +1,1195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduCard - Professional Student Profile Dashboard">
+
+    <title>EduCard | Student Profile Dashboard</title>
+
+    <style>
+        :root {
+            --background: #020617;
+            --card: #0f172a;
+            --secondary: #1e293b;
+            --primary: #818cf8;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #020617, #1e1b4b);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .profile-card {
+            max-width: 850px;
+            margin: auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .header-text {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--muted);
+        }
+
+        /* Profile Banner */
+
+        .banner {
+            height: 140px;
+            background: linear-gradient(
+                120deg, #312e81, #6366f1, #7c3aed
+            );
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: -75px;
+            margin-bottom: 30px;
+        }
+
+        .avatar {
+            width: 125px;
+            height: 125px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4338ca, #312e81);
+            border: 6px solid var(--card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: 700;
+            color: #e0e7ff;
+        }
+
+        .profile-details {
+            padding-top: 45px;
+        }
+
+        .profile-details h1 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .department {
+            color: #a5b4fc;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .college {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #064e3b;
+            color: #6ee7b7;
+            border-radius: 20px;
+            padding: 6px 13px;
+            margin-top: 10px;
+            font-size: 11px;
+        }
+
+        /* Academic Statistics */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: var(--secondary);
+            padding: 20px 10px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-box h2 {
+            font-size: 27px;
+            color: #c7d2fe;
+        }
+
+        .stat-box p {
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin-top: 7px;
+        }
+
+        /* General Sections */
+
+        .section {
+            margin-bottom: 28px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            padding-left: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .description {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.9;
+        }
+
+        .information-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--secondary);
+            font-size: 13px;
+        }
+
+        .info-label {
+            color: var(--muted);
+        }
+
+        .info-value {
+            color: #e2e8f0;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        /* Education */
+
+        .education-box {
+            background: var(--secondary);
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 3px solid var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .education-box h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .education-box p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .education-year {
+            display: inline-block;
+            color: #a5b4fc;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Technical Skills */
+
+        .skill-item {
+            margin-bottom: 18px;
+        }
+
+        .skill-heading {
+            display: flex;
+            justify-content: space-between;
+            color: #c7d2fe;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .progress {
+            height: 8px;
+            background: var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #4f46e5, #a78bfa);
+            animation: progressAnimation 1.5s ease;
+            transform-origin: left;
+        }
+
+        @keyframes progressAnimation {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        /* Skill and Hobby Tags */
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .tag {
+            background: #25254b;
+            color: #c7d2fe;
+            border: 1px solid #37306b;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .tag:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+
+        /* Projects */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .project-box {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .project-box:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .project-number {
+            font-size: 12px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .project-box h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .project-box p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .technology {
+            color: #a5b4fc;
+            font-size: 11px;
+        }
+
+        /* Achievements */
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--secondary);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .achievement-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #312e81;
+            color: #c7d2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .achievement h3 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .achievement p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* Contact Buttons */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .primary-button {
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+        }
+
+        .secondary-button {
+            color: #c7d2fe;
+            background: transparent;
+            border: 1px solid var(--primary);
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .button:focus-visible {
+            outline: 3px solid #c7d2fe;
+            outline-offset: 4px;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 22px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .header {
+                padding: 18px;
+            }
+
+            .header-text {
+                font-size: 9px;
+            }
+
+            .profile {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .profile-details {
+                padding-top: 0;
+            }
+
+            .profile-details h1 {
+                font-size: 25px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .information-grid,
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* Printable Profile */
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+
+            .profile-card {
+                background: white;
+                border: none;
+                box-shadow: none;
+                color: black;
+            }
+
+            .banner,
+            .buttons {
+                display: none;
+            }
+
+            .profile {
+                margin-top: 0;
+            }
+
+            .profile-details {
+                padding-top: 0;
+            }
+
+            .stat-box,
+            .project-box,
+            .education-box,
+            .achievement,
+            .tag {
+                background: #f1f5f9;
+                color: black;
+                break-inside: avoid;
+            }
+
+            .description,
+            .info-label,
+            .info-value,
+            .department,
+            .college,
+            .stat-box h2,
+            .stat-box p,
+            .project-box p,
+            .education-box p,
+            .achievement p,
+            .skill-heading,
+            .technology,
+            .education-year,
+            .project-number {
+                color: #334155;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="profile-card">
+
+        <!-- Header -->
+
+        <header class="header">
+            <div class="logo">EduCard.</div>
+            <div class="header-text">STUDENT PORTFOLIO</div>
+        </header>
+
+        <div class="banner"></div>
+
+        <div class="content">
+
+            <!-- Student Profile -->
+
+            <section class="profile">
+
+                <div class="avatar" aria-hidden="true">AM</div>
+
+                <div class="profile-details">
+
+                    <h1>Arjun Mehta</h1>
+
+                    <p class="department">
+                        Computer Science &amp; Engineering
+                    </p>
+
+                    <p class="college">
+                        Westbridge Institute of Technology
+                    </p>
+
+                    <span class="status">
+                        ● Active Student
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- Academic Statistics -->
+
+            <section class="stats" aria-label="Academic Statistics">
+
+                <div class="stat-box">
+                    <h2>8.92</h2>
+                    <p>CGPA</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2>96%</h2>
+                    <p>ATTENDANCE</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2>06</h2>
+                    <p>PROJECTS</p>
+                </div>
+
+                <div class="stat-box">
+                    <h2>04</h2>
+                    <p>ACHIEVEMENTS</p>
+                </div>
+
+            </section>
+
+            <!-- About Me -->
+
+            <section class="section">
+
+                <h2 class="section-title">About Me</h2>
+
+                <p class="description">
+                    I am an enthusiastic and dedicated computer science
+                    engineering student with a strong passion for technology,
+                    software development and artificial intelligence.
+                    I enjoy solving complex problems, exploring emerging
+                    technologies and developing innovative digital solutions.
+                    I believe in continuous learning, teamwork and creativity.
+                </p>
+
+            </section>
+
+            <!-- Personal and Academic Information -->
+
+            <div class="information-grid">
+
+                <section class="section">
+
+                    <h2 class="section-title">
+                        Personal Information
+                    </h2>
+
+                    <div class="info-row">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-value">Arjun Mehta</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Date of Birth</span>
+                        <span class="info-value">15 March 2007</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Gender</span>
+                        <span class="info-value">Male</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Blood Group</span>
+                        <span class="info-value">O+</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Nationality</span>
+                        <span class="info-value">Indian</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">Bengaluru, India</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">arjun@example.com</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Languages</span>
+                        <span class="info-value">
+                            English, Hindi, Kannada
+                        </span>
+                    </div>
+
+                </section>
+
+                <section class="section">
+
+                    <h2 class="section-title">
+                        Academic Information
+                    </h2>
+
+                    <div class="info-row">
+                        <span class="info-label">Student ID</span>
+                        <span class="info-value">STU2026018</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Degree</span>
+                        <span class="info-value">B.E.</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Department</span>
+                        <span class="info-value">CSE</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Year</span>
+                        <span class="info-value">Second Year</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Semester</span>
+                        <span class="info-value">Semester III</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Section</span>
+                        <span class="info-value">CSE - A</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Academic Batch</span>
+                        <span class="info-value">2025 - 2029</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Study Mode</span>
+                        <span class="info-value">Full Time</span>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Educational Qualifications -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Educational Qualifications
+                </h2>
+
+                <article class="education-box">
+
+                    <h3>Bachelor of Engineering - CSE</h3>
+
+                    <p>Westbridge Institute of Technology</p>
+                    <p>Current CGPA: 8.92 / 10</p>
+
+                    <span class="education-year">
+                        2025 - 2029 | Pursuing
+                    </span>
+
+                </article>
+
+                <article class="education-box">
+
+                    <h3>Higher Secondary Education - Class XII</h3>
+
+                    <p>Greenfield Senior Secondary School</p>
+                    <p>Board: CBSE | Percentage: 94.6%</p>
+
+                    <span class="education-year">
+                        2023 - 2025 | Completed
+                    </span>
+
+                </article>
+
+                <article class="education-box">
+
+                    <h3>Secondary Education - Class X</h3>
+
+                    <p>Greenfield Senior Secondary School</p>
+                    <p>Board: CBSE | Percentage: 96.2%</p>
+
+                    <span class="education-year">
+                        2022 - 2023 | Completed
+                    </span>
+
+                </article>
+
+            </section>
+
+            <!-- Technical Skills -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Technical Skills
+                </h2>
+
+                <div class="skill-item">
+
+                    <div class="skill-heading">
+                        <span>HTML &amp; CSS</span>
+                        <span>90%</span>
+                    </div>
+
+                    <div class="progress"
+                         role="progressbar"
+                         aria-label="HTML and CSS"
+                         aria-valuenow="90"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+
+                        <div class="progress-fill"
+                             style="width: 90%"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="skill-item">
+
+                    <div class="skill-heading">
+                        <span>Python Programming</span>
+                        <span>85%</span>
+                    </div>
+
+                    <div class="progress"
+                         role="progressbar"
+                         aria-label="Python"
+                         aria-valuenow="85"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+
+                        <div class="progress-fill"
+                             style="width: 85%"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="skill-item">
+
+                    <div class="skill-heading">
+                        <span>JavaScript</span>
+                        <span>75%</span>
+                    </div>
+
+                    <div class="progress"
+                         role="progressbar"
+                         aria-label="JavaScript"
+                         aria-valuenow="75"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+
+                        <div class="progress-fill"
+                             style="width: 75%"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="skill-item">
+
+                    <div class="skill-heading">
+                        <span>UI/UX Design</span>
+                        <span>80%</span>
+                    </div>
+
+                    <div class="progress"
+                         role="progressbar"
+                         aria-label="UI UX Design"
+                         aria-valuenow="80"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+
+                        <div class="progress-fill"
+                             style="width: 80%"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="skill-item">
+
+                    <div class="skill-heading">
+                        <span>SQL &amp; Database Management</span>
+                        <span>70%</span>
+                    </div>
+
+                    <div class="progress"
+                         role="progressbar"
+                         aria-label="SQL"
+                         aria-valuenow="70"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+
+                        <div class="progress-fill"
+                             style="width: 70%"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Tools and Technologies -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Tools &amp; Technologies
+                </h2>
+
+                <div class="tags">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">C Programming</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">Git</span>
+                    <span class="tag">GitHub</span>
+                    <span class="tag">VS Code</span>
+                    <span class="tag">Figma</span>
+                </div>
+
+            </section>
+
+            <!-- Projects -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Featured Projects
+                </h2>
+
+                <div class="project-grid">
+
+                    <article class="project-box">
+
+                        <div class="project-number">PROJECT 01</div>
+
+                        <h3>Smart Attendance System</h3>
+
+                        <p>
+                            A digital attendance management system
+                            designed to simplify classroom attendance
+                            tracking and record management.
+                        </p>
+
+                        <span class="technology">
+                            Python | MySQL
+                        </span>
+
+                    </article>
+
+                    <article class="project-box">
+
+                        <div class="project-number">PROJECT 02</div>
+
+                        <h3>Personal Portfolio Website</h3>
+
+                        <p>
+                            A responsive portfolio website showcasing
+                            technical skills, achievements and projects.
+                        </p>
+
+                        <span class="technology">
+                            HTML | CSS | JavaScript
+                        </span>
+
+                    </article>
+
+                    <article class="project-box">
+
+                        <div class="project-number">PROJECT 03</div>
+
+                        <h3>Student Management System</h3>
+
+                        <p>
+                            A database-driven application for managing
+                            student records and academic information.
+                        </p>
+
+                        <span class="technology">
+                            Python | MySQL
+                        </span>
+
+                    </article>
+
+                    <article class="project-box">
+
+                        <div class="project-number">PROJECT 04</div>
+
+                        <h3>Weather Dashboard</h3>
+
+                        <p>
+                            A web-based dashboard designed to display
+                            weather conditions and forecast information.
+                        </p>
+
+                        <span class="technology">
+                            JavaScript | REST API | CSS
+                        </span>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- Achievements and Certifications -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Achievements &amp; Certifications
+                </h2>
+
+                <article class="achievement">
+
+                    <div class="achievement-icon">🏆</div>
+
+                    <div>
+                        <h3>Intercollege Hackathon - Runner-up</h3>
+                        <p>Innovation and Technology Fest | 2026</p>
+                    </div>
+
+                </article>
+
+                <article class="achievement">
+
+                    <div class="achievement-icon">🎓</div>
+
+                    <div>
+                        <h3>Python Programming Certification</h3>
+                        <p>Professional Development Course | 2025</p>
+                    </div>
+
+                </article>
+
+                <article class="achievement">
+
+                    <div class="achievement-icon">💻</div>
+
+                    <div>
+                        <h3>Web Development Certification</h3>
+                        <p>Front-End Development Course | 2026</p>
+                    </div>
+
+                </article>
+
+                <article class="achievement">
+
+                    <div class="achievement-icon">⭐</div>
+
+                    <div>
+                        <h3>Academic Excellence Award</h3>
+                        <p>Outstanding Academic Performance | 2026</p>
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- Soft Skills -->
+
+            <section class="section">
+
+                <h2 class="section-title">Soft Skills</h2>
+
+                <div class="tags">
+                    <span class="tag">Communication</span>
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Teamwork</span>
+                    <span class="tag">Problem Solving</span>
+                    <span class="tag">Time Management</span>
+                    <span class="tag">Critical Thinking</span>
+                    <span class="tag">Adaptability</span>
+                    <span class="tag">Creativity</span>
+                </div>
+
+            </section>
+
+            <!-- Extracurricular Activities -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Extracurricular Activities
+                </h2>
+
+                <div class="info-row">
+                    <span class="info-label">Technical Club</span>
+                    <span class="info-value">Coding Club Member</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Sports</span>
+                    <span class="info-value">College Football Team</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Volunteering</span>
+                    <span class="info-value">Community Service Club</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Events</span>
+                    <span class="info-value">Technical Symposium</span>
+                </div>
+
+            </section>
+
+            <!-- Hobbies and Interests -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Hobbies &amp; Interests
+                </h2>
+
+                <div class="tags">
+                    <span class="tag">Coding</span>
+                    <span class="tag">Photography</span>
+                    <span class="tag">Football</span>
+                    <span class="tag">Reading</span>
+                    <span class="tag">Robotics</span>
+                    <span class="tag">Gaming</span>
+                    <span class="tag">Travelling</span>
+                    <span class="tag">Artificial Intelligence</span>
+                </div>
+
+            </section>
+
+            <!-- Career Objective -->
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Career Objective
+                </h2>
+
+                <p class="description">
+                    To become a highly skilled software engineer and
+                    contribute to the development of innovative,
+                    reliable and user-friendly technology solutions.
+                    I aim to continuously enhance my technical and
+                    professional abilities while working collaboratively
+                    to solve real-world challenges and create a positive
+                    impact on society.
+                </p>
+
+            </section>
+
+            <!-- Contact and Print Buttons -->
+
+            <div class="buttons">
+
+                <a href="mailto:arjun@example.com"
+                   class="button primary-button">
+
+                    Contact Student
+
+                </a>
+
+                <button type="button"
+                        class="button secondary-button"
+                        onclick="window.print()">
+
+                    Download / Print Profile
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+
+        <footer>
+
+            <p>EduCard &copy; 2026 | Student Profile Dashboard</p>
+
+            <p>Designed with HTML, CSS &amp; JavaScript</p>
+
+            <p>Fictional student profile for demonstration purposes.</p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
